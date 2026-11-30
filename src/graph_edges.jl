@@ -77,12 +77,11 @@ end
 definition_owner(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bound::Dict{NodeId, Int}, defid::NodeId) =
     get(() -> containing_callable(index, ranges, defid[1], defid[2]), bound, defid)
 
-# What each top-level `@binder`'s value holds: the callables directly inside it, the
-# owners of the definitions it reads outside any of them, and what each binder it names
-# holds in turn. Also each binder's index keyed by its name's identity.
-# `const SHAPE = { a: isNames, b: v => ... }` is no unit, so without this the arrow,
-# `isNames` and the function reading `SHAPE` share no binding, and `const ALL = [SHAPE]`
-# would cut the function reading `ALL` off from them.
+# What each top-level `@binder`'s value holds: the callables directly inside it and the
+# owners of the definitions it reads outside any of them. Also each binder's index keyed
+# by its name's identity, and the binders each one names. `const SHAPE = { a: isNames,
+# b: v => ... }` is no unit, so without this the arrow, `isNames` and the function reading
+# `SHAPE` share no binding.
 function binder_contents(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bound::Dict{NodeId, Int})
     spans, held = binder_callables(index, ranges)
     defs = Set(values(index.bindings))
@@ -102,7 +101,7 @@ function binder_contents(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bou
         bj = get(held_by, defid, 0)
         bj == 0 || bj == bi || push!(reads[bi], bj)
     end
-    return [reachable_held(held, reads, bi) for bi in eachindex(spans)], held_by
+    return held, held_by, reads
 end
 
 # The byte span of each top-level `@binder` and the callables directly inside its value.
@@ -121,21 +120,54 @@ function binder_callables(index::QueryIndex, ranges::Vector{Tuple{Int, Int}})
     return spans, held
 end
 
-# What binder `start` holds, with what every binder it reaches through `reads` holds.
-function reachable_held(held::Vector{Vector{Int}}, reads::Vector{Vector{Int}}, start::Int)
-    seen = Set([start])
-    stack = [start]
-    out = Int[]
-    while !isempty(stack)
-        bi = pop!(stack)
-        append!(out, held[bi])
-        for bj in reads[bi]
-            bj in seen && continue
-            push!(seen, bj)
-            push!(stack, bj)
+# The groups a chain of binders adds, as `const ALL = [RULES]` with `RULES` holding
+# arrows: a function reading `ALL` belongs with what every binder `ALL` reaches holds.
+# `roots` pairs each binder a unit reads with one of its readers, the anchor that unit's
+# own group already joins to the binder's direct contents. Each binder further along the
+# chain adds one group of the anchor and its contents. A binder an earlier walk reached
+# adds a pair of the two anchors and ends the walk, since everything past it already
+# joins that anchor. The pairs keep the work and the edges linear in the chain, where a
+# group per reader of everything it reaches grows with the square of the chain's length.
+function chained_groups(held::Vector{Vector{Int}}, reads::Vector{Vector{Int}}, roots::Vector{Tuple{Int, Int}})
+    reaching = holds_any(held, reads)
+    anchor = zeros(Int, length(held))
+    out = Vector{Int}[]
+    for (root, a) in roots
+        reaching[root] || continue
+        stack = [root]
+        while !isempty(stack)
+            bi = pop!(stack)
+            if anchor[bi] != 0
+                anchor[bi] == a || push!(out, [a, anchor[bi]])
+                continue
+            end
+            anchor[bi] = a
+            bi == root || isempty(held[bi]) || push!(out, [a; held[bi]])
+            for bj in reads[bi]
+                reaching[bj] && push!(stack, bj)
+            end
         end
     end
     return out
+end
+
+# Whether each binder holds a callable or names a binder that reaches one. A walk stops
+# at the others, so two readers that meet only at an empty table stay apart.
+function holds_any(held::Vector{Vector{Int}}, reads::Vector{Vector{Int}})
+    readers = [Int[] for _ in held]
+    for (bi, named) in enumerate(reads), bj in named
+        push!(readers[bj], bi)
+    end
+    reaching = Bool[!isempty(h) for h in held]
+    stack = findall(reaching)
+    while !isempty(stack)
+        for bi in readers[pop!(stack)]
+            reaching[bi] && continue
+            reaching[bi] = true
+            push!(stack, bi)
+        end
+    end
+    return reaching
 end
 
 # The within-file links a file's bindings imply: each entry lists the local unit indices
@@ -158,7 +190,8 @@ function binding_groups(index::QueryIndex, ubiquity::Float64)
         ui == 0 && continue
         push!(get!(() -> Int[], groups, defid), ui)
     end
-    held, held_by = binder_contents(index, ranges, bound)
+    held, held_by, reads = binder_contents(index, ranges, bound)
+    roots = Tuple{Int, Int}[]
     out = Vector{Int}[]
     threshold = ubiquity * n
     for (defid, members) in groups
@@ -167,9 +200,13 @@ function binding_groups(index::QueryIndex, ubiquity::Float64)
         o = definition_owner(index, ranges, bound, defid)
         o == 0 || push!(group, o)
         bi = get(held_by, defid, 0)
-        bi == 0 || append!(group, held[bi])
+        if bi != 0
+            append!(group, held[bi])
+            push!(roots, (bi, members[1]))
+        end
         push!(out, group)
     end
+    append!(out, chained_groups(held, reads, roots))
     for (ui, (from, to)) in enumerate(ranges)
         is_callable(units[ui], index) || continue
         parent = containing_callable(index, ranges, from, to, ui)

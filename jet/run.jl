@@ -342,6 +342,13 @@
 # `collect_scopes` fills in place removed all nine of them (1394), opt unchanged; a typed
 # nine-argument one did the same but tripped the dogfood `parameter_count` floor.
 #
+# Linking a function to the callables of every table its table names, transitively and in
+# linear time, raised sound from 1394 to 1395, opt unchanged. No report is in the new code:
+# `binder_contents` returning the binders each table names as a third value shifts inference
+# elsewhere, widening `Symbol(::AbstractString)` to `Any` in `config.jl`, and the reports
+# there move with it. The two new functions alone, added unused, leave the count at 1394,
+# and returning a `NamedTuple` instead moves it the same way.
+#
 # The count is stable under the order this file runs, basic mode then sound. Repeated runs
 # over an identical tree return 1379 every time, and dumping every report gives a
 # byte-identical file each run. An earlier note here recorded about one report of
@@ -354,7 +361,7 @@ using Dendro
 using JET
 using Test
 
-const SOUND_LIMIT = 1394  # JET.report_package(Dendro; mode = :sound).
+const SOUND_LIMIT = 1395  # JET.report_package(Dendro; mode = :sound).
 const OPT_LIMIT = 34      # JET.report_opt on analyze(::String), scoped to Dendro
 
 @testset "JET" begin
