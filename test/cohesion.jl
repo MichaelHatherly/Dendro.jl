@@ -110,6 +110,8 @@ end
     """
     @test Fixtures.cohesive(:typescript, nested(": any"))
     @test Fixtures.cohesive(:javascript, nested(""))
+    unread_nested = "const SIZES = { check: (v: any) => typeof v === 'number' };\nconst ORDER = { check: (v: any) => Array.isArray(v) };\nconst ALL = [SIZES, ORDER];\nexport function check(saved: any) { return saved; }\n"
+    @test !Fixtures.cohesive(:typescript, unread_nested)
 
     # Nothing reads `api`, so its unrelated members stay apart, as a class's would.
     @test !Fixtures.cohesive(:typescript, "export const api = { load(id: string) { return id; }, save(x: number) { return x; } };\n")
