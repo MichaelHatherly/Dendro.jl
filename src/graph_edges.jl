@@ -77,11 +77,36 @@ end
 definition_owner(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bound::Dict{NodeId, Int}, defid::NodeId) =
     get(() -> containing_callable(index, ranges, defid[1], defid[2]), bound, defid)
 
-# What each top-level `@binder`'s value holds: the callables directly inside it and the
-# owners of the definitions it reads outside any of them. Also each binder's index keyed
-# by its name's identity. `const SHAPE = { a: isNames, b: v => ... }` is no unit, so
-# without this the arrow, `isNames` and the function reading `SHAPE` share no binding.
+# What each top-level `@binder`'s value holds: the callables directly inside it, the
+# owners of the definitions it reads outside any of them, and what each binder it names
+# holds in turn. Also each binder's index keyed by its name's identity.
+# `const SHAPE = { a: isNames, b: v => ... }` is no unit, so without this the arrow,
+# `isNames` and the function reading `SHAPE` share no binding, and `const ALL = [SHAPE]`
+# would cut the function reading `ALL` off from them.
 function binder_contents(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bound::Dict{NodeId, Int})
+    spans, held = binder_callables(index, ranges)
+    defs = Set(values(index.bindings))
+    held_by = Dict{NodeId, Int}()
+    for name in index.name.nodes
+        nodeid(name) in defs || continue
+        bi = findfirst(==(TreeSitter.byte_range(TreeSitter.parent(name))), spans)
+        bi === nothing || (held_by[nodeid(name)] = bi)
+    end
+    reads = [Int[] for _ in spans]
+    for (refid, defid) in index.bindings
+        containing_callable(index, ranges, refid[1], refid[2]) == 0 || continue
+        bi = containing_unit(spans, refid[1], refid[2])
+        bi == 0 && continue
+        o = definition_owner(index, ranges, bound, defid)
+        o == 0 || push!(held[bi], o)
+        bj = get(held_by, defid, 0)
+        bj == 0 || bj == bi || push!(reads[bi], bj)
+    end
+    return [reachable_held(held, reads, bi) for bi in eachindex(spans)], held_by
+end
+
+# The byte span of each top-level `@binder` and the callables directly inside its value.
+function binder_callables(index::QueryIndex, ranges::Vector{Tuple{Int, Int}})
     spans = Tuple{Int, Int}[]
     for b in index.binder.nodes
         from, to = TreeSitter.byte_range(b)
@@ -93,20 +118,24 @@ function binder_contents(index::QueryIndex, ranges::Vector{Tuple{Int, Int}}, bou
         bi = containing_unit(spans, from, to)
         bi == 0 || push!(held[bi], ui)
     end
-    for (refid, defid) in index.bindings
-        containing_callable(index, ranges, refid[1], refid[2]) == 0 || continue
-        bi = containing_unit(spans, refid[1], refid[2])
-        o = bi == 0 ? 0 : definition_owner(index, ranges, bound, defid)
-        o == 0 || push!(held[bi], o)
+    return spans, held
+end
+
+# What binder `start` holds, with what every binder it reaches through `reads` holds.
+function reachable_held(held::Vector{Vector{Int}}, reads::Vector{Vector{Int}}, start::Int)
+    seen = Set([start])
+    stack = [start]
+    out = Int[]
+    while !isempty(stack)
+        bi = pop!(stack)
+        append!(out, held[bi])
+        for bj in reads[bi]
+            bj in seen && continue
+            push!(seen, bj)
+            push!(stack, bj)
+        end
     end
-    defs = Set(values(index.bindings))
-    held_by = Dict{NodeId, Int}()
-    for name in index.name.nodes
-        nodeid(name) in defs || continue
-        bi = findfirst(==(TreeSitter.byte_range(TreeSitter.parent(name))), spans)
-        bi === nothing || (held_by[nodeid(name)] = bi)
-    end
-    return held, held_by
+    return out
 end
 
 # The within-file links a file's bindings imply: each entry lists the local unit indices

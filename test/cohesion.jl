@@ -99,6 +99,18 @@ end
     unread = "const isNames = (v: any) => Array.isArray(v);\nconst SHAPE = { order: isNames };\nexport function check(saved: any) { return saved; }\n"
     @test !Fixtures.cohesive(:typescript, unread)
 
+    # A table that lists other tables holds what they hold, so the function reading the
+    # outer table reaches the arrows inside each inner one.
+    nested(typed) = """
+    const SIZES = { check: (v$(typed)) => typeof v === 'number' };
+    const ORDER = { check: (v$(typed)) => Array.isArray(v) };
+    const RULES = [SIZES, ORDER];
+    const ALL = [RULES];
+    export function check(saved$(typed)) { return ALL.flat().every(rule => rule.check(saved)); }
+    """
+    @test Fixtures.cohesive(:typescript, nested(": any"))
+    @test Fixtures.cohesive(:javascript, nested(""))
+
     # Nothing reads `api`, so its unrelated members stay apart, as a class's would.
     @test !Fixtures.cohesive(:typescript, "export const api = { load(id: string) { return id; }, save(x: number) { return x; } };\n")
     @test !Fixtures.cohesive(:javascript, "export const Store = class { a() { return 1; } b() { return 2; } };\n")
