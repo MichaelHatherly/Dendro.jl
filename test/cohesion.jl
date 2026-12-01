@@ -99,6 +99,35 @@ end
     unread = "const isNames = (v: any) => Array.isArray(v);\nconst SHAPE = { order: isNames };\nexport function check(saved: any) { return saved; }\n"
     @test !Fixtures.cohesive(:typescript, unread)
 
+    # A table that lists other tables holds what they hold, so the function reading the
+    # outer table reaches the arrows inside each inner one.
+    nested(typed) = """
+    const SIZES = { check: (v$(typed)) => typeof v === 'number' };
+    const ORDER = { check: (v$(typed)) => Array.isArray(v) };
+    const RULES = [SIZES, ORDER];
+    const ALL = [RULES];
+    export function check(saved$(typed)) { return ALL.flat().every(rule => rule.check(saved)); }
+    """
+    @test Fixtures.cohesive(:typescript, nested(": any"))
+    @test Fixtures.cohesive(:javascript, nested(""))
+    unread_nested = "const SIZES = { check: (v: any) => typeof v === 'number' };\nconst ORDER = { check: (v: any) => Array.isArray(v) };\nconst ALL = [SIZES, ORDER];\nexport function check(saved: any) { return saved; }\n"
+    @test !Fixtures.cohesive(:typescript, unread_nested)
+
+    # Two tables that name one table of arrows bring their readers together through it,
+    # a cycle between tables ends the walk, and a shared table with no callables links
+    # nothing.
+    shared(inner) = """
+    const BASE = $inner;
+    const A = { a: (v: any) => v + 1, base: BASE };
+    const B = { b: (v: any) => v - 1, base: BASE };
+    export function f(x: any) { return A.a(x); }
+    export function g(x: any) { return B.b(x); }
+    """
+    @test Fixtures.cohesive(:typescript, shared("{ check: (v: any) => v }"))
+    @test !Fixtures.cohesive(:typescript, shared("{ limit: 1 }"))
+    cycle = "const A = { a: (v: any) => v, next: () => B };\nconst B = { b: (v: any) => v, prev: A };\nexport function f(x: any) { return A.a(x); }\n"
+    @test Fixtures.cohesive(:typescript, cycle)
+
     # Nothing reads `api`, so its unrelated members stay apart, as a class's would.
     @test !Fixtures.cohesive(:typescript, "export const api = { load(id: string) { return id; }, save(x: number) { return x; } };\n")
     @test !Fixtures.cohesive(:javascript, "export const Store = class { a() { return 1; } b() { return 2; } };\n")
