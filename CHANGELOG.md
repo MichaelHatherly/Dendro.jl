@@ -84,6 +84,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A language's `grammar` written as a bare name, such as the built-in `julia`, now always
+  loads its JLL. A folder of the same name in the working directory used to be read as a
+  local grammar repository, and the scan failed with `No tree-sitter.json found`.
 - `cognitive_complexity` charges a switch once, as SonarSource's Cognitive Complexity does,
   and nothing per case. Each case was a decision paying its nesting, so a flat five-case
   switch cost ten and a short dispatch function crossed the warn band. The cases still
