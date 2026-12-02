@@ -19,7 +19,9 @@ queries = "/path/to/my-queries"
 optionally `<name>.scopes.scm` and `<name>.imports.scm`. `grammar` defaults to the
 language name and resolves to `tree_sitter_<name>_jll`; point it at a directory instead
 to load a grammar from a local tree-sitter repository, which needs a `tree-sitter.json`
-and a built shared library beside it. That is the only route for a grammar with no JLL in
+and a built shared library beside it. Write that directory as a path, such as
+`./tree-sitter-zig`: a bare name always names a JLL, even when the working directory
+holds a folder of that name. That is the only route for a grammar with no JLL in
 the General registry. `extensions` are the file types the language claims, with or without
 a leading dot; omit them to keep whatever the built-in table already maps for that name.
 

@@ -121,17 +121,21 @@ end
 # survive precompilation, so it is loaded on first use like the compiled queries.
 const GRAMMAR_CACHE = Dict{LanguageProfile, TreeSitter.Language}()
 
+# A grammar holding a path separator is a path; a bare name such as `julia` is a JLL name.
+is_grammar_path(grammar::AbstractString) = occursin('/', grammar) || occursin('\\', grammar)
+
 """
     language_grammar(profile) -> TreeSitter.Language
 
-The loaded tree-sitter grammar for `profile`, cached. A `grammar` naming a directory is
-read as a local grammar repository, which needs a `tree-sitter.json` and a built shared
-library beside it; anything else names the `tree_sitter_<grammar>_jll` package to load.
+The loaded tree-sitter grammar for `profile`, cached. A `grammar` written as a path to a
+directory is read as a local grammar repository, which needs a `tree-sitter.json` and a
+built shared library beside it; a bare name names the `tree_sitter_<grammar>_jll` package
+to load, whatever the working directory holds.
 """
 function language_grammar(profile::LanguageProfile)::TreeSitter.Language
     return lock(CACHE_LOCK) do
         get!(GRAMMAR_CACHE, profile) do
-            isdir(profile.grammar) && return TreeSitter.Language(profile.grammar)
+            is_grammar_path(profile.grammar) && isdir(profile.grammar) && return TreeSitter.Language(profile.grammar)
             return TreeSitter.Language(language_module(Symbol(profile.grammar)))
         end
     end

@@ -78,6 +78,14 @@ end
 
     # A grammar name that is not a directory takes the JLL branch.
     @test_throws "no parser for language" language_grammar(LanguageProfile(:nope, "nope", "nope"))
+
+    # A bare name stays a JLL name even when the working directory holds a folder of that name.
+    mktempdir() do dir
+        mkdir(joinpath(dir, "nope"))
+        cd(dir) do
+            @test_throws "no parser for language" language_grammar(LanguageProfile(:nope, "nope", "nope"))
+        end
+    end
 end
 
 @testitem "external language config rejects a malformed table" setup = [Fixtures] tags = [:external] begin
