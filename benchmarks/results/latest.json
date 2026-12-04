@@ -3,350 +3,350 @@
   "benchmarks": {
     "analyze/corpus": {
       "time_ns": {
-        "minimum": 1.3292582e8,
-        "median": 1.357176725e8,
-        "mean": 1.4032328858333334e8,
-        "maximum": 1.89127432e8,
-        "std": 1.0734734128809063e7
+        "minimum": 1.38775717e8,
+        "median": 1.4201155e8,
+        "mean": 1.467120578857143e8,
+        "maximum": 1.95753302e8,
+        "std": 1.1463028813475134e7
       },
       "memory_bytes": 35393168,
       "allocations": 380293,
-      "gc_time_ns": 2.788077722222222e6,
-      "samples": 36
+      "gc_time_ns": 2.9184344571428574e6,
+      "samples": 35
     },
     "calibration": {
       "time_ns": {
-        "minimum": 617177.0,
-        "median": 623990.0,
-        "mean": 622848.3938450037,
-        "maximum": 755536.0,
-        "std": 5522.946247325614
+        "minimum": 617182.0,
+        "median": 624026.0,
+        "mean": 622543.8364881694,
+        "maximum": 764830.0,
+        "std": 5582.604279619047
       },
       "memory_bytes": 0,
       "allocations": 0,
       "gc_time_ns": 0.0,
-      "samples": 8026
+      "samples": 8030
     },
     "parse/bash": {
       "time_ns": {
-        "minimum": 755717.0,
-        "median": 786539.5,
-        "mean": 856143.1629540782,
-        "maximum": 1.27678523e8,
-        "std": 2.1763449683257793e6
+        "minimum": 745844.0,
+        "median": 776442.0,
+        "mean": 850082.7628445049,
+        "maximum": 1.3875724e8,
+        "std": 2.3693339753773026e6
       },
       "memory_bytes": 147888,
       "allocations": 2350,
-      "gc_time_ns": 13718.116175462646,
-      "samples": 5836
+      "gc_time_ns": 14770.271691051377,
+      "samples": 5878
     },
     "parse/c": {
       "time_ns": {
-        "minimum": 857948.0,
-        "median": 887142.0,
-        "mean": 964480.5498938429,
-        "maximum": 7.583968e7,
-        "std": 1.6588881900412508e6
+        "minimum": 857203.0,
+        "median": 892579.0,
+        "mean": 982683.500491642,
+        "maximum": 7.9317825e7,
+        "std": 1.8163674273485679e6
       },
       "memory_bytes": 315976,
       "allocations": 5190,
-      "gc_time_ns": 26430.55008685582,
-      "samples": 5181
+      "gc_time_ns": 29016.390363815142,
+      "samples": 5085
     },
     "parse/cpp": {
       "time_ns": {
-        "minimum": 913982.0,
-        "median": 948188.0,
-        "mean": 1.0277069479745013e6,
-        "maximum": 7.7458724e7,
-        "std": 1.6442200317562777e6
+        "minimum": 915392.0,
+        "median": 953974.0,
+        "mean": 1.0444481590719064e6,
+        "maximum": 8.4246024e7,
+        "std": 1.8291385713527927e6
       },
       "memory_bytes": 316056,
       "allocations": 5192,
-      "gc_time_ns": 26729.31091918569,
-      "samples": 4863
+      "gc_time_ns": 30557.303302675584,
+      "samples": 4784
     },
     "parse/go": {
       "time_ns": {
-        "minimum": 810920.0,
-        "median": 840596.0,
-        "mean": 924134.7704827077,
-        "maximum": 7.8847658e7,
-        "std": 1.7343252295654647e6
+        "minimum": 804103.0,
+        "median": 845210.0,
+        "mean": 936504.6345577211,
+        "maximum": 8.462189e7,
+        "std": 1.864118810871903e6
       },
       "memory_bytes": 329400,
       "allocations": 5486,
-      "gc_time_ns": 28054.92195302386,
-      "samples": 5407
+      "gc_time_ns": 29021.357383808096,
+      "samples": 5336
     },
     "parse/java": {
       "time_ns": {
-        "minimum": 903212.0,
-        "median": 932812.5,
-        "mean": 1.0165712097233523e6,
-        "maximum": 8.8285643e7,
-        "std": 1.7974921680198507e6
+        "minimum": 906296.0,
+        "median": 942073.0,
+        "mean": 1.0363471780765253e6,
+        "maximum": 8.3521283e7,
+        "std": 1.8928562164280387e6
       },
       "memory_bytes": 319944,
       "allocations": 5253,
-      "gc_time_ns": 28103.38506916192,
-      "samples": 4916
+      "gc_time_ns": 30356.839710444674,
+      "samples": 4835
     },
     "parse/javascript": {
       "time_ns": {
-        "minimum": 864560.0,
-        "median": 898434.0,
-        "mean": 980996.4835100118,
-        "maximum": 7.7754216e7,
-        "std": 1.6597288983002317e6
+        "minimum": 867602.0,
+        "median": 902491.0,
+        "mean": 987845.837517296,
+        "maximum": 7.8988699e7,
+        "std": 1.7723532154375229e6
       },
       "memory_bytes": 318072,
       "allocations": 5229,
-      "gc_time_ns": 27569.178052610914,
-      "samples": 5094
+      "gc_time_ns": 28558.306779996048,
+      "samples": 5059
     },
     "parse/julia": {
       "time_ns": {
-        "minimum": 1.028137e6,
-        "median": 1.062842e6,
-        "mean": 1.1858771549596584e6,
-        "maximum": 7.6827892e7,
-        "std": 1.8809654572021174e6
+        "minimum": 1.034775e6,
+        "median": 1.070842e6,
+        "mean": 1.1998488146107784e6,
+        "maximum": 8.0211563e7,
+        "std": 2.0072128585474894e6
       },
       "memory_bytes": 549192,
       "allocations": 8738,
-      "gc_time_ns": 46505.35287138111,
-      "samples": 4214
+      "gc_time_ns": 49484.73197604791,
+      "samples": 4175
     },
     "parse/php": {
       "time_ns": {
-        "minimum": 1.046361e6,
-        "median": 1.069043e6,
-        "mean": 1.1664258212368728e6,
-        "maximum": 8.6388677e7,
-        "std": 2.0026674300331092e6
+        "minimum": 1.046337e6,
+        "median": 1.074073e6,
+        "mean": 1.180839850189036e6,
+        "maximum": 8.9229143e7,
+        "std": 2.1151789150220514e6
       },
       "memory_bytes": 309176,
       "allocations": 5088,
-      "gc_time_ns": 27888.692882147025,
-      "samples": 4285
+      "gc_time_ns": 27069.915170132324,
+      "samples": 4232
     },
     "parse/python": {
       "time_ns": {
-        "minimum": 825647.0,
-        "median": 859731.0,
-        "mean": 952340.7413760244,
-        "maximum": 7.9163144e7,
-        "std": 1.7513517641909514e6
+        "minimum": 825955.0,
+        "median": 861431.0,
+        "mean": 947763.0506449165,
+        "maximum": 8.2300431e7,
+        "std": 1.8191849292822864e6
       },
       "memory_bytes": 322344,
       "allocations": 5268,
-      "gc_time_ns": 27717.89708404803,
-      "samples": 5247
+      "gc_time_ns": 28580.41881638847,
+      "samples": 5272
     },
     "parse/ruby": {
       "time_ns": {
-        "minimum": 1.013621e6,
-        "median": 1.035777e6,
-        "mean": 1.1489897871264368e6,
-        "maximum": 1.10343655e8,
-        "std": 2.428342859445701e6
+        "minimum": 1.008546e6,
+        "median": 1.038252e6,
+        "mean": 1.1544772656502656e6,
+        "maximum": 1.14389985e8,
+        "std": 2.582935250093505e6
       },
       "memory_bytes": 278960,
       "allocations": 4517,
-      "gc_time_ns": 22687.95287356322,
-      "samples": 4350
+      "gc_time_ns": 24461.229845229846,
+      "samples": 4329
     },
     "parse/rust": {
       "time_ns": {
-        "minimum": 922058.0,
-        "median": 958637.0,
-        "mean": 1.0438776361737677e6,
-        "maximum": 8.2310917e7,
-        "std": 1.8143572004009853e6
+        "minimum": 923196.0,
+        "median": 962670.0,
+        "mean": 1.0551968538542767e6,
+        "maximum": 8.6506573e7,
+        "std": 1.9558599925378766e6
       },
       "memory_bytes": 312888,
       "allocations": 5131,
-      "gc_time_ns": 26284.506474519632,
-      "samples": 4788
+      "gc_time_ns": 28766.215628299895,
+      "samples": 4735
     },
     "parse/typescript": {
       "time_ns": {
-        "minimum": 985264.0,
-        "median": 1.0145805e6,
-        "mean": 1.1037232800353358e6,
-        "maximum": 7.8406522e7,
-        "std": 1.80371280949604e6
+        "minimum": 980684.0,
+        "median": 1.0177975e6,
+        "mean": 1.1165421378462913e6,
+        "maximum": 8.3558233e7,
+        "std": 1.9673681540012585e6
       },
       "memory_bytes": 318264,
       "allocations": 5229,
-      "gc_time_ns": 27524.034673144877,
-      "samples": 4528
+      "gc_time_ns": 28507.9745308311,
+      "samples": 4476
     },
     "patterns/flags": {
       "time_ns": {
-        "minimum": 1.29157198e8,
-        "median": 1.3201299e8,
-        "mean": 1.3705763324324325e8,
-        "maximum": 1.85739345e8,
-        "std": 1.0871082482691787e7
+        "minimum": 1.35319845e8,
+        "median": 1.40502647e8,
+        "mean": 1.4491565968571427e8,
+        "maximum": 2.01591445e8,
+        "std": 1.2902838194886694e7
       },
       "memory_bytes": 31769160,
       "allocations": 340035,
-      "gc_time_ns": 2.533991945945946e6,
-      "samples": 37
+      "gc_time_ns": 2.6248464e6,
+      "samples": 35
     },
     "patterns/none": {
       "time_ns": {
-        "minimum": 1.2913507e8,
-        "median": 1.33674077e8,
-        "mean": 1.3707939564864865e8,
-        "maximum": 1.85552079e8,
-        "std": 1.1187082478563651e7
+        "minimum": 1.35566937e8,
+        "median": 1.41425532e8,
+        "mean": 1.4589353054285714e8,
+        "maximum": 2.1012842e8,
+        "std": 1.3647432508788526e7
       },
       "memory_bytes": 31446032,
       "allocations": 338163,
-      "gc_time_ns": 2.5258561621621624e6,
-      "samples": 37
+      "gc_time_ns": 2.798805314285714e6,
+      "samples": 35
     },
     "patterns/regex": {
       "time_ns": {
-        "minimum": 1.3279005e8,
-        "median": 1.348494395e8,
-        "mean": 1.3990662441666666e8,
-        "maximum": 1.92141944e8,
-        "std": 1.1902195169156646e7
+        "minimum": 1.39130123e8,
+        "median": 1.439512415e8,
+        "mean": 1.48417156e8,
+        "maximum": 2.04105547e8,
+        "std": 1.2759336826087967e7
       },
       "memory_bytes": 32438824,
       "allocations": 350553,
-      "gc_time_ns": 2.5217315555555555e6,
-      "samples": 36
+      "gc_time_ns": 2.792877294117647e6,
+      "samples": 34
     },
     "patterns/scalars": {
       "time_ns": {
-        "minimum": 1.31501796e8,
-        "median": 1.348018805e8,
-        "mean": 1.393491623611111e8,
-        "maximum": 1.94088829e8,
-        "std": 1.1564275539463207e7
+        "minimum": 1.38225896e8,
+        "median": 1.43750164e8,
+        "mean": 1.474398510882353e8,
+        "maximum": 1.98669162e8,
+        "std": 1.2008843675547637e7
       },
       "memory_bytes": 33057688,
       "allocations": 346778,
-      "gc_time_ns": 2.7413939444444445e6,
-      "samples": 36
+      "gc_time_ns": 2.888748617647059e6,
+      "samples": 34
     },
     "stages/baseline": {
       "time_ns": {
-        "minimum": 2.8852969e7,
-        "median": 3.0449187e7,
-        "mean": 3.0888356697530866e7,
-        "maximum": 6.7807947e7,
-        "std": 3.1136974513819274e6
+        "minimum": 3.1627084e7,
+        "median": 3.2473493e7,
+        "mean": 3.263850792207792e7,
+        "maximum": 7.0231167e7,
+        "std": 3.093513119646997e6
       },
       "memory_bytes": 1481400,
       "allocations": 4877,
-      "gc_time_ns": 223491.43827160494,
-      "samples": 162
+      "gc_time_ns": 242694.81818181818,
+      "samples": 154
     },
     "stages/binding_graph": {
       "time_ns": {
-        "minimum": 3.0490316e7,
-        "median": 3.2069136e7,
-        "mean": 3.376022773825503e7,
-        "maximum": 6.1659374e7,
-        "std": 4.1105251302152993e6
+        "minimum": 3.1650147e7,
+        "median": 3.3737234e7,
+        "mean": 3.535845142253521e7,
+        "maximum": 6.6060246e7,
+        "std": 4.224425844399543e6
       },
-      "memory_bytes": 12846192,
-      "allocations": 149736,
-      "gc_time_ns": 1.1339057718120806e6,
-      "samples": 149
+      "memory_bytes": 12743672,
+      "allocations": 149730,
+      "gc_time_ns": 1.158613957746479e6,
+      "samples": 142
     },
     "stages/clones_exact": {
       "time_ns": {
-        "minimum": 3.1464954e7,
-        "median": 3.3716163e7,
-        "mean": 3.411664625170068e7,
-        "maximum": 4.0717185e7,
-        "std": 1.6763824437598574e6
+        "minimum": 3.4282966e7,
+        "median": 3.5204351e7,
+        "mean": 3.622358438848921e7,
+        "maximum": 5.0960522e7,
+        "std": 2.0423747788054405e6
       },
-      "memory_bytes": 12374176,
-      "allocations": 62811,
-      "gc_time_ns": 1.0118594557823129e6,
-      "samples": 147
+      "memory_bytes": 12206120,
+      "allocations": 62805,
+      "gc_time_ns": 1.0958662158273382e6,
+      "samples": 139
     },
     "stages/clones_near": {
       "time_ns": {
-        "minimum": 5.7840182e8,
-        "median": 5.86696267e8,
-        "mean": 5.853156157777778e8,
-        "maximum": 5.91967688e8,
-        "std": 4.494670390389316e6
+        "minimum": 5.79207756e8,
+        "median": 5.8457579e8,
+        "mean": 5.848627918888888e8,
+        "maximum": 5.89453726e8,
+        "std": 4.222065307991708e6
       },
       "memory_bytes": 60144080,
       "allocations": 167879,
-      "gc_time_ns": 3.1747444444444445e6,
+      "gc_time_ns": 3.1517583333333335e6,
       "samples": 9
     },
     "stages/cohesion": {
       "time_ns": {
-        "minimum": 53631.0,
-        "median": 64616.5,
-        "mean": 70893.7472,
-        "maximum": 4.3434891e7,
-        "std": 489035.6583714903
+        "minimum": 49293.0,
+        "median": 60138.0,
+        "mean": 65964.0003,
+        "maximum": 4.3489751e7,
+        "std": 481423.5506973858
       },
       "memory_bytes": 50696,
       "allocations": 909,
-      "gc_time_ns": 6564.1107,
+      "gc_time_ns": 6396.3858,
       "samples": 10000
     },
     "stages/corpus_graph": {
       "time_ns": {
-        "minimum": 7.1141006e7,
-        "median": 7.8239353e7,
-        "mean": 7.9140652265625e7,
-        "maximum": 1.53979302e8,
-        "std": 9.998845588632314e6
+        "minimum": 7.5904162e7,
+        "median": 8.0356273e7,
+        "mean": 8.156042225806452e7,
+        "maximum": 1.56576618e8,
+        "std": 9.902147222285328e6
       },
       "memory_bytes": 8368024,
       "allocations": 130789,
-      "gc_time_ns": 804750.890625,
-      "samples": 64
+      "gc_time_ns": 849527.9354838709,
+      "samples": 62
     },
     "stages/naturalness": {
       "time_ns": {
-        "minimum": 3.8223124e7,
-        "median": 3.97917995e7,
-        "mean": 4.040496961290322e7,
-        "maximum": 7.6190338e7,
-        "std": 3.8128881706480584e6
+        "minimum": 3.9447378e7,
+        "median": 4.00680495e7,
+        "mean": 4.101902181967213e7,
+        "maximum": 7.8426431e7,
+        "std": 3.940586762359014e6
       },
       "memory_bytes": 5726840,
       "allocations": 57878,
-      "gc_time_ns": 448946.51612903224,
-      "samples": 124
+      "gc_time_ns": 471108.131147541,
+      "samples": 122
     },
     "stages/scattered": {
       "time_ns": {
-        "minimum": 1.879083e6,
-        "median": 1.927102e6,
-        "mean": 2.172597532811821e6,
-        "maximum": 3.6696549e7,
-        "std": 1.1301099995235612e6
+        "minimum": 1.88209e6,
+        "median": 1.9370625e6,
+        "mean": 2.2105228465959327e6,
+        "maximum": 3.7954041e7,
+        "std": 1.2133621718999066e6
       },
       "memory_bytes": 2456816,
       "allocations": 15337,
-      "gc_time_ns": 186952.90960451978,
-      "samples": 2301
+      "gc_time_ns": 208992.78558797523,
+      "samples": 2262
     }
   },
   "cpu_threads": 4,
   "git": {
     "branch": "main",
-    "commit": "58e91b59bea65d504e4c6456a4c9ce3f53cc5ac0",
+    "commit": "e4805399fbb15e935894cf2ed524fd59ed93e32a",
     "dirty": true
   },
   "julia_version": "1.13.4",
   "os": "Linux",
-  "timestamp": "2026-12-03T08:16:13Z"
+  "timestamp": "2026-12-04T15:04:13Z"
 }
